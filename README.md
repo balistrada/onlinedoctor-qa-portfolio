@@ -17,16 +17,17 @@ den Lauf. Ein Teillauf meldet nur, ob etwas Unerwartetes fehlgeschlagen ist.
 Die Freigabe entsteht aus dem vollen Lauf.
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": true, "padding": 28, "nodeSpacing": 36, "rankSpacing": 48, "wrappingWidth": 420}, "themeVariables": {"fontSize": "18px"}}}%%
 flowchart TD
-  risiko["Risiko: hoch, mittel, niedrig"]
-  anforderung["Anforderung: automatisiert, manuell oder nicht prüfbar"]
-  stufe["Stufe: API, Integration, Browser, manuell"]
-  lauf["Lauf gegen veryops.kintree.eu, nur lesend"]
-  gate["Gate bei jedem Pull Request: hohes Risiko, Chromium"]
-  voll["Voller Lauf, manuell gestartet: alle Tests, weitere Browser nacheinander"]
-  ergebnis["Ergebnis je Test, bekannte Lücken als xfail"]
-  kette["Anforderung, Test, Ergebnis, Defect, Evidenz"]
-  urteil["Voller Lauf: GO, CONDITIONAL oder NO-GO"]
+  risiko["Risiko<br/>hoch · mittel · niedrig"]
+  anforderung["Anforderung<br/>automatisiert · manuell<br/>oder nicht prüfbar"]
+  stufe["Stufe<br/>API · Integration<br/>Browser · manuell"]
+  lauf["Lauf<br/>veryops.kintree.eu<br/>nur lesend"]
+  gate["Gate, jeder Pull Request<br/>hohes Risiko<br/>nur Chromium"]
+  voll["Voller Lauf, manuell<br/>alle Tests<br/>weitere Browser nacheinander"]
+  ergebnis["Ergebnis je Test<br/>bekannte Lücken als xfail"]
+  kette["Anforderung · Test<br/>Ergebnis · Defect<br/>Evidenz"]
+  urteil["Voller Lauf<br/>GO · CONDITIONAL · NO-GO"]
 
   risiko --> anforderung --> stufe --> lauf
   lauf --> gate --> ergebnis
