@@ -10,6 +10,33 @@ Der Bericht ist risikoorientiert. Anforderungen, Tests, Ergebnisse und
 Defects bleiben aneinander gehängt. Lücken sind benannt. Die Freigabe ist
 ein Satz mit Gründen, nicht nur eine Ampel.
 
+## Überblick
+
+Das Risiko bestimmt die Anforderung, die Anforderung die Stufe, die Stufe
+den Lauf. Ein Teillauf meldet nur, ob etwas Unerwartetes fehlgeschlagen ist.
+Die Freigabe entsteht aus dem vollen Lauf.
+
+```mermaid
+%%{init: {"flowchart": {"htmlLabels": true, "padding": 28, "nodeSpacing": 36, "rankSpacing": 48, "wrappingWidth": 420}, "themeVariables": {"fontSize": "18px"}}}%%
+flowchart TD
+  risiko["Risiko<br/>hoch · mittel · niedrig"]
+  anforderung["Anforderung<br/>automatisiert · manuell<br/>oder nicht prüfbar"]
+  stufe["Stufe<br/>API · Integration<br/>Browser · manuell"]
+  lauf["Lauf<br/>veryops.kintree.eu<br/>nur lesend"]
+  gate["Gate, jeder Pull Request<br/>hohes Risiko<br/>nur Chromium"]
+  voll["Voller Lauf, manuell<br/>alle Tests<br/>weitere Browser nacheinander"]
+  ergebnis["Ergebnis je Test<br/>bekannte Lücken als xfail"]
+  kette["Anforderung · Test<br/>Ergebnis · Defect<br/>Evidenz"]
+  urteil["Voller Lauf<br/>GO · CONDITIONAL · NO-GO"]
+
+  risiko --> anforderung --> stufe --> lauf
+  lauf --> gate --> ergebnis
+  lauf --> voll --> ergebnis
+  ergebnis --> kette --> urteil
+```
+
+Ein Pull-Request-Lauf bleibt `INCOMPLETE`. Er ist keine Freigabe.
+
 ## Empfehlung
 
 **CONDITIONAL.** Die geprüften öffentlichen Flüsse bestehen. Vier mittlere
@@ -44,6 +71,7 @@ Teillauf, darunter der Pull-Request-Gate, liefert keine Freigabe
 | Einsatz von KI, mit Grenzen | [docs/09-ki-im-testing.md](docs/09-ki-im-testing.md) |
 | Verzeichnis des Berichts | [docs/10-inhaltsverzeichnis.md](docs/10-inhaltsverzeichnis.md) |
 | Grenzen der Prüfung | [docs/11-grenzen.md](docs/11-grenzen.md) |
+| Tests ausführen und auswerten | [docs/12-tests-ausfuehren-und-auswerten.md](docs/12-tests-ausfuehren-und-auswerten.md) |
 | Befunde | [docs/befunde.md](docs/befunde.md) |
 
 ## Regeln für Läufe gegen die öffentliche Seite
@@ -57,6 +85,10 @@ Die Prüfung ist lesend.
 - Kein Zeitplan. Der Volllauf startet nur von Hand.
 
 ## Ausführung
+
+Das Tutorial [docs/12-tests-ausfuehren-und-auswerten.md](docs/12-tests-ausfuehren-und-auswerten.md)
+führt durch den ersten Lauf und durch die Lesart der Berichte. Die kurzen
+Befehle:
 
 ```bash
 python -m venv .venv

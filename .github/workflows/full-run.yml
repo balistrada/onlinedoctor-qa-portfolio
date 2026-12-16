@@ -25,13 +25,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements.lock
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - run: python -m pip install -r requirements.lock
@@ -52,7 +52,7 @@ jobs:
           --junitxml=reports/junit-full.xml
           --html=reports/pytest-full.html --self-contained-html
           --alluredir=reports/allure-results
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: qa-reports-full
@@ -76,8 +76,8 @@ jobs:
           - browser: webkit
             device: iPhone 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -101,7 +101,7 @@ jobs:
           pytest tests/e2e -m "e2e and smoke" "${args[@]}" \
             --junitxml="reports/junit-${BROWSER}-${slug}.xml" \
             --html="reports/pytest-${BROWSER}-${slug}.html" --self-contained-html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: qa-reports-${{ matrix.browser }}-${{ matrix.device || 'desktop' }}
@@ -116,11 +116,11 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: reports/artifacts
           pattern: qa-reports-*
@@ -129,8 +129,8 @@ jobs:
           mkdir -p reports
           find reports/artifacts -type f \( -name '*.html' -o -name '*.md' \) -exec cp -n {} reports/ \; || true
           python scripts/assemble_pages.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: reports/pages
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
