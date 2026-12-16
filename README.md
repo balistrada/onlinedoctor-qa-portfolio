@@ -10,6 +10,32 @@ Der Bericht ist risikoorientiert. Anforderungen, Tests, Ergebnisse und
 Defects bleiben aneinander gehängt. Lücken sind benannt. Die Freigabe ist
 ein Satz mit Gründen, nicht nur eine Ampel.
 
+## Überblick
+
+Das Risiko bestimmt die Anforderung, die Anforderung die Stufe, die Stufe
+den Lauf. Ein Teillauf meldet nur, ob etwas Unerwartetes fehlgeschlagen ist.
+Die Freigabe entsteht aus dem vollen Lauf.
+
+```mermaid
+flowchart TD
+  risiko["Risiko: hoch, mittel, niedrig"]
+  anforderung["Anforderung: automatisiert, manuell oder nicht prüfbar"]
+  stufe["Stufe: API, Integration, Browser, manuell"]
+  lauf["Lauf gegen veryops.kintree.eu, nur lesend"]
+  gate["Gate bei jedem Pull Request: hohes Risiko, Chromium"]
+  voll["Voller Lauf, manuell gestartet: alle Tests, weitere Browser nacheinander"]
+  ergebnis["Ergebnis je Test, bekannte Lücken als xfail"]
+  kette["Anforderung, Test, Ergebnis, Defect, Evidenz"]
+  urteil["Voller Lauf: GO, CONDITIONAL oder NO-GO"]
+
+  risiko --> anforderung --> stufe --> lauf
+  lauf --> gate --> ergebnis
+  lauf --> voll --> ergebnis
+  ergebnis --> kette --> urteil
+```
+
+Ein Pull-Request-Lauf bleibt `INCOMPLETE`. Er ist keine Freigabe.
+
 ## Empfehlung
 
 **CONDITIONAL.** Die geprüften öffentlichen Flüsse bestehen. Vier mittlere
