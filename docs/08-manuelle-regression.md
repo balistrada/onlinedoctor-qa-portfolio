@@ -30,8 +30,7 @@ einloggen.
 
 - [ ] Der Senden-Button ist deaktiviert, solange das Captcha nicht fertig ist.
 - [ ] Eine offensichtlich falsche E-Mail wird erklärt, ohne dass eine Mail
-      ankommt. Dafür den automatisierten Test gelten lassen, nicht selbst
-      absenden.
+      ankommt. Dafür gilt der automatisierte Test. Nicht absenden.
 - [ ] Honeypot ist nicht im Tab-Ablauf spürbar.
 - [ ] Einwilligungstext verlinkt Datenschutz und AGB.
 
@@ -57,6 +56,6 @@ einloggen.
 ## Bewusst nicht auf der Liste
 
 - Kauf abschließen.
-- Angebot absenden, auch nicht mit der eigenen Adresse „nur zum Test“.
+- Angebot absenden, auch nicht mit einer persönlichen Adresse.
 - Passwörter ausprobieren.
 - Mehrere Tabs parallel gegen die Seite hämmern.

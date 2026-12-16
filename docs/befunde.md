@@ -50,11 +50,11 @@ Logging. Das Wortlaut zu Analysewerkzeugen und das Beacon passen nicht
 zusammen.
 
 Ob das Snippet aus dem Cloudflare-Dashboard injiziert wird oder im Template
-steht, ändert die Pflicht nicht, es zu erwähnen oder abzuschalten. Ich
-habe das Beacon in den Browser-Tests per Route abgebrochen, damit die Suite
-nicht noch zusätzliche Analyse-Hits erzeugt. Der HTTP-Test liest das
-ausgelieferte HTML und bleibt xfail, solange das Beacon da ist und der
-Text es nicht nennt.
+steht, ändert die Pflicht nicht, es zu erwähnen oder abzuschalten. In den
+Browser-Tests wird das Beacon per Route abgebrochen, damit die Läufe keine
+zusätzlichen Analyseaufrufe erzeugen. Der HTTP-Test liest das ausgelieferte
+HTML und bleibt xfail, solange das Beacon vorhanden ist und der Text es
+nicht nennt.
 
 Wirkung: Vertrauens- und Transparenzlücke, kein nachgewiesener Abfluss von
 Formulardaten. Auf einem Portal mit Gesundheitsdaten wäre dieselbe Lücke

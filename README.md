@@ -1,64 +1,62 @@
-# QA-Portfolio — Senior QA Engineer
+# Prüfbericht veryops.kintree.eu
 
 [![Quality gate](https://github.com/balistrada/onlinedoctor-qa-portfolio/actions/workflows/quality-gate.yml/badge.svg)](https://github.com/balistrada/onlinedoctor-qa-portfolio/actions/workflows/quality-gate.yml)
 
-Bewerbungsmappe von Palma für
-[Senior QA Engineer (80–100 %) bei OnlineDoctor](https://jobs.startup-insider.com/unternehmen/onlinedoctor/jobs/senior-qa-engineer-80-100-fmd).
+Prüfbericht zur öffentlichen Website **[veryops](https://veryops.kintree.eu)**
+(Website-Audit und Monitoring, Deutsch und Englisch, Angebotsformular,
+Stripe-Link). Stand der Beobachtungen: 26. November 2026.
 
-Das System under Test ist nicht das Medizinprodukt von OnlineDoctor. Dazu
-habe ich keinen Zugang, und ich tue nicht so. Unter Test steht meine
-öffentliche Website **[veryops](https://veryops.kintree.eu)**: Audit und
-Monitoring für Websites, Deutsch und Englisch, Angebotsformular, Stripe-Link.
-Die Praktiken sind die, die ich an einem Produkt mit Datenschutz- und
-Nachweispflicht anlegen würde: Risiko zuerst, Tests an Anforderungen
-gehängt, Lücken benannt, Freigabe als Satz.
+Der Bericht ist risikoorientiert. Anforderungen, Tests, Ergebnisse und
+Defects bleiben aneinander gehängt. Lücken sind benannt. Die Freigabe ist
+ein Satz mit Gründen, nicht nur eine Ampel.
 
-## Urteil zum Stand 26. November 2026
+## Empfehlung
 
-**CONDITIONAL.** Die öffentlichen Flüsse, die sich lesen lassen, bestehen.
-Drei mittlere Befunde sind offen. Ein GO wäre das falsche Wort.
+**CONDITIONAL.** Die geprüften öffentlichen Flüsse bestehen. Vier mittlere
+Befunde sind offen. Ein GO setzt voraus, dass diese Punkte geschlossen oder
+ausdrücklich akzeptiert sind.
 
 | | |
 | --- | --- |
-| Funktional | GO, solange der Lauf keine unerwarteten Fehlschläge zeigt |
+| Funktional | GO, solange ein Lauf keine unerwarteten Fehlschläge zeigt |
 | Freigabe | CONDITIONAL wegen DEF-SEC-01, DEF-SEC-02, DEF-PRIV-01, DEF-A11Y-01 |
 | Hohes offenes Defect | keines |
 | Nicht prüfbar | Rollen und Rechte (kein Login), visuelle Baseline (keine) |
 
-Die Pipeline ist absichtlich grün, wenn nur bekannte xfails fallen. Wer
-nur den Haken sieht, liest an der Freigabe vorbei. Das Urteil steht in
-`reports/release-readiness.html` nach einem vollen Lauf und in
-[docs/befunde.md](docs/befunde.md).
+Bekannte Lücken sind als `xfail` markiert. Die Pipeline bleibt dann grün.
+Die Freigabe steht davon unabhängig in `reports/release-readiness.html`
+nach einem vollen Lauf und in [docs/befunde.md](docs/befunde.md). Ein
+Teillauf, darunter der Pull-Request-Gate, liefert keine Freigabe
+(`INCOMPLETE`).
 
-## Was die Stelle verlangt, und wo es liegt
+## Inhalt
 
-| | |
+| Thema | Ort |
 | --- | --- |
-| Strategie, Risiko, Abdeckung, Freigabe | [docs/01-teststrategie.md](docs/01-teststrategie.md), [docs/02-risikoanalyse.md](docs/02-risikoanalyse.md) |
-| Explorativ und manuelle Regression | [docs/07-exploratives-testen.md](docs/07-exploratives-testen.md), [docs/08-manuelle-regression.md](docs/08-manuelle-regression.md) |
-| API, Integration, E2E, CI | `tests/`, [.github/workflows/quality-gate.yml](.github/workflows/quality-gate.yml) |
-| Umgebungen, Testdaten, Reporting | [docs/05-testumgebungen-und-testdaten.md](docs/05-testumgebungen-und-testdaten.md), [docs/06-reporting-und-release-readiness.md](docs/06-reporting-und-release-readiness.md) |
-| Traceability bis zum Defect | [docs/04-traceability.md](docs/04-traceability.md), `requirements/catalog.yml`, [.github/ISSUE_TEMPLATE/defect.md](.github/ISSUE_TEMPLATE/defect.md) |
-| Desktop, Mobil, Auth, Fehler | Chromium, Firefox, WebKit, Pixel 7, iPhone 15. Auth als Negativprobe und N/A |
-| pytest, Playwright, CircleCI, React/Jest | Suite, [.circleci/config.yml](.circleci/config.yml), [frontend/report-summary](frontend/report-summary) |
-| KI, mit Grenzen | [docs/09-ki-im-testing.md](docs/09-ki-im-testing.md) |
+| Strategie, Abdeckung, Freigabe | [docs/01-teststrategie.md](docs/01-teststrategie.md) |
+| Risiko | [docs/02-risikoanalyse.md](docs/02-risikoanalyse.md) |
+| Stufen und Werkzeuge | [docs/03-testebenen-und-tools.md](docs/03-testebenen-und-tools.md) |
+| Traceability | [docs/04-traceability.md](docs/04-traceability.md) |
+| Umgebungen und Testdaten | [docs/05-testumgebungen-und-testdaten.md](docs/05-testumgebungen-und-testdaten.md) |
+| Reporting | [docs/06-reporting-und-release-readiness.md](docs/06-reporting-und-release-readiness.md) |
+| Explorative Session und offene Chartas | [docs/07-exploratives-testen.md](docs/07-exploratives-testen.md) |
+| Manuelle Checkliste | [docs/08-manuelle-regression.md](docs/08-manuelle-regression.md) |
+| Einsatz von KI, mit Grenzen | [docs/09-ki-im-testing.md](docs/09-ki-im-testing.md) |
+| Verzeichnis des Berichts | [docs/10-inhaltsverzeichnis.md](docs/10-inhaltsverzeichnis.md) |
+| Grenzen der Prüfung | [docs/11-grenzen.md](docs/11-grenzen.md) |
+| Befunde | [docs/befunde.md](docs/befunde.md) |
 
-Die ganze Tabelle mit den Nachweispfaden:
-[docs/10-mapping-stellenanforderung.md](docs/10-mapping-stellenanforderung.md).
-Was diese Mappe nicht kann: [docs/11-grenzen.md](docs/11-grenzen.md).
+## Regeln für Läufe gegen die öffentliche Seite
 
-## Regeln gegen die live Seite
+Die Prüfung ist lesend.
 
-Lesen, nicht anfassen.
-
-- Kein Absenden, kein Stripe, kein Login, kein Scanner, keine Last.
+- Kein Absenden, kein Öffnen von Stripe, kein Login, kein Scanner, keine Last.
 - HTTP nur GET, HEAD, OPTIONS, mit Abstand, ein Prozess.
-- Playwright bricht POST auf dem Host ab, dazu Stripe und das
-  Analytics-Beacon.
+- Playwright bricht POST auf dem Host ab, dazu Stripe und das Analytics-Beacon.
 - `robots.txt` erlaubt das Crawlen. Die Suite bleibt klein.
-- Kein Zeitplan und keine Nachtmail. Der Volllauf startet nur von Hand.
+- Kein Zeitplan. Der Volllauf startet nur von Hand.
 
-## Lokal
+## Ausführung
 
 ```bash
 python -m venv .venv
@@ -68,8 +66,7 @@ python -m playwright install --with-deps chromium
 bash scripts/quality_gate.sh
 ```
 
-Voller Lauf auf Chromium, inklusive axe und der Freigabe
-(`QA_RUN_SCOPE=full`):
+Voller Lauf auf Chromium, inklusive axe und Freigabe (`QA_RUN_SCOPE=full`):
 
 ```bash
 QA_RUN_SCOPE=full pytest tests/unit tests/api tests/integration tests/e2e tests/a11y \
@@ -77,7 +74,7 @@ QA_RUN_SCOPE=full pytest tests/unit tests/api tests/integration tests/e2e tests/
   --html=reports/pytest-full.html --self-contained-html
 ```
 
-Andere Browser, nacheinander und nur der Smoke:
+Weitere Browser, nacheinander und nur der Smoke:
 
 ```bash
 pytest tests/e2e -m "e2e and smoke" --browser firefox
@@ -86,43 +83,41 @@ pytest tests/e2e -m "e2e and smoke" --browser chromium --device "Pixel 7"
 pytest tests/e2e -m "e2e and smoke" --browser webkit --device "iPhone 15"
 ```
 
-Staging oder lokal, sobald es sie gibt:
+Eine andere Basis-URL, sobald sie existiert:
 
 ```bash
 BASE_URL=https://staging.example.test QA_RUN_SCOPE=full pytest
 ```
 
-`TEST_ENV=staging` liest die Platzhalter-URL aus
-`config/environments.yml`. Die Profile `staging` und `local` sind nicht
-provisioniert.
+`TEST_ENV=staging` liest die Platzhalter-URL aus `config/environments.yml`.
+Die Profile `staging` und `local` sind nicht provisioniert.
 
 ## CI
 
-- **Quality gate** auf Pull Requests und auf `main`: ruff, das kleine
-  Jest-Beispiel, Unit-Tests, die Hochrisiko-Teilmenge auf Chromium.
-  Berichte als Artifact.
+- **Quality gate** auf Pull Requests und auf `main`: ruff, das Jest-Beispiel,
+  Unit-Tests, die Hochrisiko-Teilmenge auf Chromium. Berichte als Artifact.
 - **Full run** nur über *Run workflow*: ein Chromium-Lauf mit API, E2E und
   axe, danach Firefox, WebKit, Pixel 7 und iPhone 15 nacheinander
-  (`max-parallel: 1`). Optional GitHub Pages, wenn `publish_pages` an ist.
+  (`max-parallel: 1`). GitHub Pages nur, wenn `publish_pages` gesetzt ist.
 - **CircleCI** (`.circleci/config.yml`) beschreibt denselben Gate. Der
-  Volllauf dort hängt am Parameter `run_full` und läuft nicht von selbst.
+  Volllauf dort hängt am Parameter `run_full` und startet nicht von selbst.
 
 ## Befunde, kurz
 
 Ausführlich in [docs/befunde.md](docs/befunde.md).
 
 - **DEF-SEC-01** (mittel). Die HTML-Seiten senden kein HSTS, kein CSP,
-  kein `X-Content-Type-Options`, keine Referrer-Policy.
+  kein `X-Content-Type-Options` und keine Referrer-Policy.
 - **DEF-SEC-02** (mittel). `GET /api` leitet auf `http://…/api/` um und
   erst von dort zurück auf HTTPS. Der Körper ist ein JSON-404.
 - **DEF-PRIV-01** (mittel). Ein Cloudflare-Web-Analytics-Beacon wird
-  ausgeliefert. Die Datenschutzerklärung sagt, es gebe keine
-  Analysewerkzeuge. Das CDN selbst ist offengelegt.
-- **DEF-A11Y-01** (mittel). Der Sprachschalter zeigt „EN“ oder „DE“, der
-  barrierefreie Name sagt „Switch to English“ oder „Auf Deutsch wechseln“.
+  ausgeliefert. Die Datenschutzerklärung nennt keine Analysewerkzeuge.
+  Das CDN selbst ist offengelegt.
+- **DEF-A11Y-01** (mittel). Der Sprachschalter zeigt „EN“ oder „DE“. Der
+  barrierefreie Name lautet „Switch to English“ oder „Auf Deutsch wechseln“.
   axe wertet das auf jeder geprüften Seite als serious.
-- **DEF-LINK-01** (niedrig). Verschleierte E-Mail-Links sind ohne Skript
-  eine 404. `mailto:veryops@kintree.eu` steht daneben.
+- **DEF-LINK-01** (niedrig). Verschleierte E-Mail-Links antworten ohne
+  Skript mit 404. `mailto:veryops@kintree.eu` steht daneben.
 
 ## Aufbau
 
@@ -136,6 +131,6 @@ tests/a11y                   axe-core
 tests/unit                   Urteil, Katalog, Heuristik, ohne Netz
 qa_portfolio/reporting       Matrix und Freigabe
 qa_portfolio/ai_review       Heuristik und Prompt-Vorlagen
-frontend/report-summary      React/Jest, nur die Empfehlung anzeigen
-docs/                        die Mappe auf Deutsch
+frontend/report-summary      Anzeige einer bereits getroffenen Empfehlung
+docs/                        Bericht auf Deutsch
 ```

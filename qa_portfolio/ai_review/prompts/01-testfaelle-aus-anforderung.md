@@ -1,11 +1,11 @@
 # Prompt: Testfälle aus einer Anforderung
 
-Nutze diese Vorlage nur als Entwurf. Jede Aussage gegen das laufende System
-prüfen, bevor sie ein Test wird. Keine erfundenen Seiten, keine Zugangsdaten,
-keine Last, keine Exploits.
+Die Vorlage erzeugt einen Entwurf. Jede Aussage wird gegen das laufende
+System geprüft, bevor sie ein Test wird. Keine ergänzten Seiten, keine
+Zugangsdaten, keine Last, keine Exploits.
 
 ```text
-Du bist Senior QA. Entwirf Testfälle für genau diese Anforderung.
+Entwirf Testfälle für genau diese Anforderung.
 
 Anforderung:
 <ID und Wortlaut>

@@ -14,7 +14,7 @@ tatsächlich beobachtete Antwort des Systems. Antworte nur mit Befunden.
    festgeschrieben ohne Defect-ID?
 4. Gibt es eine Anforderungs-ID, ein Risikosignal und eine Stufe?
 5. Was passiert bei einem leeren, langsamen oder falschen Host?
-6. Würde der Test ein Medizinprodukt-Risiko verdecken, indem er zu grob ist?
+6. Würde der Test ein ernstes Risiko verdecken, weil er nur den glücklichen Pfad prüft?
 
 Test:
 <Code>

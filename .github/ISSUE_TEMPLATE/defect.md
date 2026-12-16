@@ -35,7 +35,7 @@ Lesend. Keine Zugangsdaten, kein Absenden, keine Last.
 
 ## Wirkung
 
-Wer ist betroffen, und was geht schief, wenn wir es lassen?
+Wer ist betroffen, und was folgt, wenn der Punkt offen bleibt?
 
 ## Evidenz
 

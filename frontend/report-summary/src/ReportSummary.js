@@ -1,5 +1,5 @@
 /**
- * Kleines React-Beispiel für die Stellenanzeige (React + Jest).
+ * Kleine React-Anzeige für eine bereits getroffene Release-Empfehlung.
  * Es rendert nur Daten, die das Python-Reporting schon entschieden hat.
  * Es ist nicht die veryops-Website und spricht kein Netzwerk an.
  */
