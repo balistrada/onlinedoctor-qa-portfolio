@@ -71,6 +71,7 @@ Teillauf, darunter der Pull-Request-Gate, liefert keine Freigabe
 | Einsatz von KI, mit Grenzen | [docs/09-ki-im-testing.md](docs/09-ki-im-testing.md) |
 | Verzeichnis des Berichts | [docs/10-inhaltsverzeichnis.md](docs/10-inhaltsverzeichnis.md) |
 | Grenzen der Prüfung | [docs/11-grenzen.md](docs/11-grenzen.md) |
+| Tests ausführen und auswerten | [docs/12-tests-ausfuehren-und-auswerten.md](docs/12-tests-ausfuehren-und-auswerten.md) |
 | Befunde | [docs/befunde.md](docs/befunde.md) |
 
 ## Regeln für Läufe gegen die öffentliche Seite
@@ -84,6 +85,10 @@ Die Prüfung ist lesend.
 - Kein Zeitplan. Der Volllauf startet nur von Hand.
 
 ## Ausführung
+
+Das Tutorial [docs/12-tests-ausfuehren-und-auswerten.md](docs/12-tests-ausfuehren-und-auswerten.md)
+führt durch den ersten Lauf und durch die Lesart der Berichte. Die kurzen
+Befehle:
 
 ```bash
 python -m venv .venv

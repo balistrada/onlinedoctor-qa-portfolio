@@ -14,6 +14,7 @@
 | KI, mit Grenzen | `docs/09-ki-im-testing.md`, `qa_portfolio/ai_review/` | Review-Liste, Prompt-Vorlagen, Heuristik ohne Modell |
 | Infrastruktur hinter der Website | — | nicht im Umfang. Begründung in der Werkzeugwahl |
 | Zeitgesteuerte Läufe | beide Workflows, CircleCI | nicht vorgesehen. `tests/unit/test_catalog.py` prüft, dass kein Cron in den Workflow-Dateien steht |
+| Tests ausführen und auswerten | `docs/12-tests-ausfuehren-und-auswerten.md` | Tutorial: erster Lauf, Gate, voller Lauf, Lesart von pytest und der Freigabe |
 
 Nicht Bestandteil dieses Berichts sind Abstimmungen mit Produktverantwortung
 während der Entwicklung und Prüfungen an einem nicht öffentlichen System.
